@@ -31,7 +31,7 @@ export const products = [
   { id: '028', name: 'CY-MAN-09', category: 'man', type: 'Fog lamp', cover: 'CY-MAN-09.png', images: [], LED: false },
   { id: '029', name: 'CY-MAN-10', category: 'man', type: 'Fog lamp', cover: 'CY-MAN-10.png', images: [] },
   { id: '030', name: 'CY-MAN-11', category: 'man', type: 'Headlamp', cover: 'CY-MAN-11.png', images: ['CY-MAN-11d.png'] },
-  { id: '031', name: 'CY-MAN-12', category: 'man', type: 'Fog lamp', cover: 'CY-MAN-12.jpg', images: [] },
+  { id: '031', name: 'CY-MAN-12', category: 'man', type: 'Fog lamp', cover: 'CY-MAN-12.png', images: ['CY-MAN-12d.png'] },
   /* Daf */
   { id: '021', name: 'CY-DAF-01', category: 'daf', type: 'Headlamp', cover: 'CY-DAF-01.png', images: ['CY-DAF-01d.png'], },
   { id: '032', name: 'CY-DAF-02', category: 'daf', type: 'Fog lamp', cover: 'CY-DAF-02.png', images: ['CY-DAF-01d.png'], },
