@@ -74,7 +74,7 @@ export const products = [
   { id: '059', name: 'CY-SCANIA-08', category: 'scania', type: 'Headlamp', cover: 'CY-SCA-06.jpg', images: [], LED: false },
   { id: '060', name: 'CY-SCANIA-09', category: 'scania', type: 'Headlamp', cover: 'CY-SCA-07.jpg', images: [] },
   /* kamaz */
-  { id: '061', name: 'CY-KAMAZ-01', category: 'kamaz', type: 'Headlamp', cover: 'CY-KAMAZ-01.jpg', images: [] },
+  { id: '061', name: 'CY-KAMAZ-01', category: 'kamaz', type: 'Headlamp', cover: 'CY-KAMAZ-01.png', images: ['CY-KAMAZ-01d.png'] },
   { id: '062', name: 'CY-KAMAZ-02', category: 'kamaz', type: 'Headlamp', cover: 'CY-KAMAZ-02.jpg', images: [] },
   /* renualt */
   { id: '063', name: 'CY-RENAULT-01', category: 'renualt', type: 'Headlamp', cover: 'CY-REN-01.png', images: ['CY-REN-01d.png'] },
