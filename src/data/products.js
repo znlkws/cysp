@@ -19,6 +19,8 @@ export const products = [
   { id: '020', name: 'CY-HW-17', category: 'howo', type: 'Fog lamp', cover: 'CY-MAN-05.png', images: [], },
   { id: '025', name: 'CY-HW-18', category: 'howo', type: 'Fog lamp', cover: 'CY-MAN-06.png', images: [], },
   { id: '113', name: 'CY-HW-19', category: 'howo', type: 'Fog lamp', cover: 'CY-HW-12.png', images: ['CY-HW-12d.png'], },
+  { id: '116', name: 'CY-HW-20', category: 'howo', type: 'Headlamp', cover: 'CY-HW-13.png', images: ['CY-HW-13d.png'], },
+  { id: '117', name: 'CY-HW-21', category: 'howo', type: 'Headlamp', cover: 'CY-HW-14.png', images: ['CY-HW-13d.png'], },
   /* man */
   { id: '011', name: 'CY-MAN-01', category: 'man', type: 'Headlamp', cover: 'CY-MAN-01.JPG', images: [], },
   { id: '012', name: 'CY-MAN-02', category: 'man', type: 'Headlamp', cover: 'CY-MAN-02.png', images: ['CY-MAN-02d.png'], },
@@ -128,5 +130,5 @@ export const products = [
   /* df */
   { id: '107', name: 'CY-DF-01', category: 'df', type: 'Headlamp', cover: 'CY-DF-02.png', images: ['CY-DF-02d.png'] },
   { id: '108', name: 'CY-DF-02', category: 'df', type: 'Headlamp', cover: 'CY-DF-02.jpg', images: ['CY-DF-02d.png'] },
-  // 116
+  // 118
 ]
