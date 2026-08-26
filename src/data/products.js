@@ -21,6 +21,8 @@ export const products = [
   { id: '113', name: 'CY-HW-19', category: 'howo', type: 'Fog lamp', cover: 'CY-HW-12.png', images: ['CY-HW-12d.png'], },
   { id: '116', name: 'CY-HW-20', category: 'howo', type: 'Headlamp', cover: 'CY-HW-14.png', images: ['CY-HW-14d.png'], },
   { id: '117', name: 'CY-HW-21', category: 'howo', type: 'Headlamp', cover: 'CY-HW-15.png', images: ['CY-HW-14d.png'], },
+  { id: '123', name: 'CY-HW-22', category: 'howo', type: 'Headlamp', cover: 'CY-HW-16.png', images: ['CY-HW-16d.png'], },
+  { id: '124', name: 'CY-HW-23', category: 'howo', type: 'Headlamp', cover: 'CY-HW-17.png', images: ['CY-HW-16d.png'], },
   /* man */
   { id: '011', name: 'CY-MAN-01', category: 'man', type: 'Headlamp', cover: 'CY-MAN-01.JPG', images: [], },
   { id: '012', name: 'CY-MAN-02', category: 'man', type: 'Headlamp', cover: 'CY-MAN-02.png', images: ['CY-MAN-02d.png'], },
@@ -123,6 +125,8 @@ export const products = [
   { id: '112', name: 'CY-JF-07', category: 'faw', type: 'Headlamp', cover: 'CY-JF-07.png', images: ['CY-JF-06d.png'] },
   { id: '118', name: 'CY-JF-08', category: 'faw', type: 'Headlamp', cover: 'CY-JF-08.png', images: ['CY-JF-08d.png'] },
   { id: '119', name: 'CY-JF-09', category: 'faw', type: 'Headlamp', cover: 'CY-JF-09.png', images: ['CY-JF-08d.png'] },
+  { id: '125', name: 'CY-JF-10', category: 'faw', type: 'Headlamp', cover: 'CY-JF-10.png', images: ['CY-JF-10d.png'] },
+  { id: '126', name: 'CY-JF-11', category: 'faw', type: 'Headlamp', cover: 'CY-JF-11.png', images: ['CY-JF-10d.png'] },
   /* auman */
   { id: '101', name: 'CY-OM-01', category: 'auman', type: 'Headlamp', cover: 'CY-OM-01.png', images: ['CY-OM-01d.png'] },
   { id: '102', name: 'CY-OM-02', category: 'auman', type: 'Headlamp', cover: 'CY-OM-02.png', images: ['CY-OM-02d.png'] },
@@ -135,5 +139,5 @@ export const products = [
   /* df */
   { id: '107', name: 'CY-DF-01', category: 'df', type: 'Headlamp', cover: 'CY-DF-02.png', images: ['CY-DF-02d.png'] },
   { id: '108', name: 'CY-DF-02', category: 'df', type: 'Headlamp', cover: 'CY-DF-02.jpg', images: ['CY-DF-02d.png'] },
-  // 123
+  // 127
 ]
