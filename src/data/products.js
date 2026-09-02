@@ -93,9 +93,9 @@ export const products = [
   { id: '070', name: 'CY-ISUZU-06', category: 'isuzu', type: 'Turn signal', cover: 'CY-ISU-06.png', images: [] },
   { id: '071', name: 'CY-ISUZU-07', category: 'isuzu', type: 'Headlamp', cover: 'CY-ISU-07.png', images: [] },
   { id: '072', name: 'CY-ISUZU-08', category: 'isuzu', type: 'Headlamp', cover: 'CY-ISU-08.png', images: [] },
-  { id: '073', name: 'CY-ISUZU-09', category: 'isuzu', type: 'Fog lamp', cover: 'CY-ISU-09.jpg', images: [] },
-  { id: '074', name: 'CY-ISUZU-10', category: 'isuzu', type: 'Fog lamp', cover: 'CY-ISU-10.jpg', images: [] },
-  { id: '075', name: 'CY-ISUZU-11', category: 'isuzu', type: 'Fog lamp', cover: 'CY-ISU-11.jpg', images: [] },
+  { id: '073', name: 'CY-ISUZU-09', category: 'isuzu', type: 'Turn signal', cover: 'CY-ISU-09.jpg', images: [] },
+  { id: '074', name: 'CY-ISUZU-10', category: 'isuzu', type: 'Turn signal', cover: 'CY-ISU-10.jpg', images: [] },
+  { id: '075', name: 'CY-ISUZU-11', category: 'isuzu', type: 'Turn signal', cover: 'CY-ISU-11.jpg', images: [] },
   /* hino */
   { id: '076', name: 'CY-HINO-01', category: 'hino', type: 'Headlamp', cover: 'CY-HINO-01.png', images: [] },
   { id: '077', name: 'CY-HINO-02', category: 'hino', type: 'Headlamp', cover: 'CY-HINO-02.png', images: [] },
