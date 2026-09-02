@@ -83,7 +83,7 @@ export const products = [
   /* renualt */
   { id: '063', name: 'CY-RENAULT-01', category: 'renualt', type: 'Headlamp', cover: 'CY-REN-01.png', images: ['CY-REN-01d.png'] },
   /* iveco */
-  { id: '064', name: 'CY-IVECO-01', category: 'iveco', type: 'Headlamp', cover: 'CY-IVC-01.png', images: [] },
+  { id: '064', name: 'CY-IVECO-01', category: 'iveco', type: 'Headlamp', cover: 'CY-IVC-01.png', images: ['CY-IVC-01d.png'] },
   /* isuzu */
   { id: '065', name: 'CY-ISUZU-01', category: 'isuzu', type: 'Headlamp', cover: 'CY-ISU-01.png', images: [] },
   { id: '066', name: 'CY-ISUZU-02', category: 'isuzu', type: 'Turn signal', cover: 'CY-ISU-02.png', images: [] },
