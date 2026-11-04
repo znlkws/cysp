@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed, watch, nextTick } from 'vue'
+import { ref, computed, watch } from 'vue'
 import { categories } from '@/data/categories'
 import { products } from '@/data/products'
 import { imgUrl } from '@/utils/index'
@@ -13,13 +13,16 @@ const list = computed(() =>
   products.filter((p) => p.category === current.value)
 )
 
+const currentName = computed(
+  () => categories.find((c) => c.id === current.value)?.name ?? ''
+)
+
 const displayList = ref([])
 
 watch(
   list,
-  async (newList) => {
+  (newList) => {
     displayList.value = []
-
     const arr = [...newList]
     setTimeout(() => {
       displayList.value = arr
@@ -38,176 +41,164 @@ const open = (p) => {
 </script>
 
 <template>
-  <div
-    class="min-h-full w-full"
-    style="padding: 10px 0;"
-  >
-    <!-- 外层：与 Header 保持一致的居中容器 -->
-    <div
-      class="flex justify-center bg-gray-50 min-h-full"
-      style="margin: 0 auto"
-    >
-      <div class="w-full max-w-7xl">
+  <div class="min-h-full w-full bg-paper">
+    <div class="max-w-[1024px] mx-auto px-6">
 
-        <!-- ===== 手机端：顶部横向分类（放在最外层，避免布局受内部影响） ===== -->
-        <!-- <div class="md:hidden sticky top-0 z-20 bg-white border-b"> -->
-        <div class="md:hidden sticky top-0 z-20 bg-white mobile-cat-shadow">
-          <CategoryList
-            v-model="current"
-            :categories="categories"
-            horizontal
-          />
-        </div>
+      <!-- ===== 页头（居中，Apple 风） ===== -->
+      <div class="pt-16 lg:pt-24 pb-10 text-center">
+        <p v-reveal class="label mb-4">Product Catalogue</p>
+        <h1 v-reveal="{ delay: 80 }" class="display text-[clamp(2.4rem,5.5vw,4.2rem)]">
+          {{ currentName }}
+        </h1>
+        <p v-reveal="{ delay: 140 }" class="text-muted mt-4 text-[15px]">
+          {{ list.length }} item{{ list.length === 1 ? '' : 's' }} available
+        </p>
+      </div>
 
-        <!-- 主体：左栏 + 内容 -->
-        <div class="flex min-h-full pb-3">
+      <!-- ===== 手机端：横向分类 chips ===== -->
+      <div class="md:hidden sticky top-14 z-20 bg-white/80 backdrop-blur-xl hairline-t hairline-b -mx-6 px-6">
+        <CategoryList
+          v-model="current"
+          :categories="categories"
+          horizontal
+        />
+      </div>
 
-          <!-- ===== 左侧分类：PC 可见，移动隐藏 ===== -->
-          <aside class="hidden md:block bg-white border-r p-4 w-56 shrink-0">
-            <div
-              v-for="c in categories"
-              :key="c.id"
-              @click="current = c.id"
-              :class="[
-                'px-4 py-2 mb-1 rounded-lg cursor-pointer transition',
-                current === c.id ? 'bg-blue-500 text-white' : 'hover:bg-gray-100',
-              ]"
-            >
-              {{ c.name }}
-            </div>
-          </aside>
+      <!-- ===== 主体：侧栏 + 产品区 ===== -->
+      <div class="flex pb-24">
 
-          <!-- ===== 产品区容器 ===== -->
-          <div class="flex-1 px-4 sm:px-6 lg:px-8 pt-4">
-            <!-- 空状态（当没有产品时显示） -->
-            <div
-              v-if="list.length === 0 && current !== 'other'"
-              class="flex items-center justify-center min-h-[320px] w-full rounded-xl border border-dashed border-slate-300 bg-white/60 text-slate-400"
-            >
-              <div class="text-center">
-                <div class="text-sm font-medium tracking-wide">No products in this category</div>
-                <div class="text-xs mt-1">Please select another category</div>
-              </div>
-            </div>
-
-            <!-- ===== Other 分类专属入口 ===== -->
-            <div
-              v-if="current === 'other'"
-              class="mb-8 flex justify-center"
-            >
-              <a
-                :href="imgUrl('cy2024.pdf')"
-                target="_blank"
-                class="group inline-flex items-center gap-3
-                  px-8 py-4 rounded-2xl
-                  bg-gradient-to-r from-blue-600 to-blue-500
-                  text-white font-medium tracking-wide
-                  shadow-lg shadow-blue-500/30
-                  transition-all duration-300
-                  hover:translate-y-[-1px]
-                  hover:shadow-xl hover:shadow-blue-500/40 mt-60"
+        <!-- 左侧分类（PC）：pill 列表 -->
+        <aside class="hidden md:block w-56 shrink-0 pr-10">
+          <div class="sticky top-24">
+            <div class="label mb-4">Vehicle Brand</div>
+            <div class="flex flex-col items-start gap-1.5">
+              <button
+                v-for="c in categories"
+                :key="c.id"
+                @click="current = c.id"
+                class="px-4 py-1.5 rounded-full text-[13px] font-medium text-left
+                       transition-colors duration-200"
+                :class="current === c.id
+                  ? 'bg-accent text-white'
+                  : 'text-ink/70 hover:bg-paper-soft hover:text-ink'"
               >
-                <span>View Full Product Catalog (PDF)</span>
-                <span class="transition-transform duration-300 group-hover:translate-x-1">
-                  →
-                </span>
-              </a>
+                {{ c.name }}
+              </button>
             </div>
-
-            <!-- 有数据时使用 TransitionGroup 渲染 Grid -->
-            <TransitionGroup
-              v-else
-              name="fade-move"
-              tag="div"
-              class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-4 gap-8 items-start justify-items-start content-start auto-rows-min min-w-0"
-            >
-              <template
-                v-for="p in displayList"
-                :key="p.id"
-              >
-                <!-- 正常产品卡（实际渲染） -->
-                <div
-                  v-if="!p.__placeholder"
-                  @click="open(p)"
-                  class="group w-full bg-white rounded-3xl overflow-hidden border border-slate-200 transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-2xl hover:border-blue-300"
-                >
-                  <!-- 图片 -->
-                  <div class="relative">
-                    <!-- {{imgUrl(p.cover)}} -->
-                    <LazyImage
-                      :src="imgUrl(p.cover)"
-                      class="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-                    />
-                    <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-blue-500/10 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-                  </div>
-
-                  <!-- 信息区 -->
-                  <div class="p-3 pl-4 bg-slate-50 border-t border-slate-200">
-                    <div class="flex items-center justify-between">
-                      <h3 class="font-semibold text-[15px] transition-colors group-hover:text-blue-600">
-                        {{ p.name }}
-                      </h3>
-                      <span
-                        class="text-[10px] px-2 py-0.5 rounded-full bg-blue-50 text-blue-600 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-                        v-show="p.LED !== false"
-                      >
-                        LED
-                      </span>
-                    </div>
-
-                    <div class="mt-0 flex items-center justify-between">
-                      <span class="text-xs text-slate-500">{{p.type}}</span>
-                      <span class="text-xs font-medium text-blue-600 opacity-0 translate-x-1 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0">
-                        View →
-                      </span>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- 占位元素（不可见，但参与布局以稳定 Grid） -->
-                <div
-                  v-else
-                  class="invisible pointer-events-none"
-                />
-              </template>
-            </TransitionGroup>
           </div>
+        </aside>
+
+        <!-- 产品区 -->
+        <div class="flex-1 min-w-0 pt-2">
+
+          <!-- 空状态 -->
+          <div
+            v-if="list.length === 0 && current !== 'other'"
+            class="flex items-center justify-center min-h-[360px] w-full
+                   rounded-[28px] bg-paper-soft text-muted"
+          >
+            <div class="text-center">
+              <p class="font-semibold text-[15px]">No products in this category</p>
+              <p class="text-[13px] mt-2">Please select another brand</p>
+            </div>
+          </div>
+
+          <!-- Other：目录 PDF 入口 -->
+          <div
+            v-if="current === 'other'"
+            class="flex justify-center py-24"
+          >
+            <a
+              :href="imgUrl('cy2024.pdf')"
+              target="_blank"
+              class="group inline-flex items-center gap-3
+                     rounded-full bg-accent text-white
+                     px-8 py-4 text-[15px] font-medium
+                     hover:bg-accent-hover transition-colors duration-300
+                     shadow-[0_10px_30px_rgba(0,113,227,0.3)]"
+            >
+              View Full Catalogue (PDF)
+              <span class="transition-transform duration-300 group-hover:translate-x-1">›</span>
+            </a>
+          </div>
+
+          <!-- 产品网格 -->
+          <TransitionGroup
+            v-else
+            name="fade-move"
+            tag="div"
+            class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-5 items-start content-start auto-rows-min min-w-0"
+          >
+            <template v-for="p in displayList" :key="p.id">
+              <!-- 正常产品卡 -->
+              <div
+                v-if="!p.__placeholder"
+                @click="open(p)"
+                class="group bg-white rounded-[24px] p-4 cursor-pointer
+                       shadow-[0_2px_12px_rgba(0,0,0,0.04)]
+                       transition-all duration-500
+                       hover:shadow-[0_20px_40px_rgba(0,0,0,0.10)]
+                       hover:scale-[1.03] hover:-translate-y-1"
+              >
+                <LazyImage
+                  :src="imgUrl(p.cover)"
+                  :alt="p.name"
+                  class="aspect-[4/3] w-full transition-transform duration-500 group-hover:scale-[1.04]"
+                />
+
+                <div class="px-1.5 pt-4 pb-1.5 flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <h3 class="font-semibold text-[14px] tracking-tight truncate transition-colors group-hover:text-accent">
+                      {{ p.name }}
+                    </h3>
+                    <p class="text-[12px] text-muted mt-0.5">{{ p.type }}</p>
+                  </div>
+                  <span
+                    class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-paper-soft text-muted shrink-0"
+                    v-show="p.LED !== false"
+                  >
+                    LED
+                  </span>
+                </div>
+              </div>
+
+              <!-- 占位 -->
+              <div v-else class="invisible pointer-events-none" />
+            </template>
+          </TransitionGroup>
         </div>
-        <!-- end 主体 -->
       </div>
     </div>
+
     <Detail v-model="showModal">
       <template #title>
         {{ currentProduct?.name }}
       </template>
 
-      <div class="p-6 space-y-6">
+      <div class="p-6 md:p-10 space-y-8">
         <img
           :src="imgUrl(currentProduct?.images[0])"
-          class="
-            block
-            mx-auto
-            w-full
-            max-w-none
-            h-auto
-            object-cover
-            rounded-xl
-          "
+          class="block mx-auto w-full h-auto object-contain rounded-[20px] border border-line-soft"
           v-if="currentProduct?.images[0]"
         />
         <img
           :src="imgUrl(currentProduct.cover)"
-          class="w-full max-h-[65vh]
-             object-contain
-             rounded-xl
-             bg-slate-100"
+          class="w-full max-h-[62vh] object-contain rounded-[20px] border border-line-soft bg-paper-soft"
           v-else
         />
 
-        <p class="text-sm text-slate-600 leading-relaxed">
-          Heavy-duty truck headlamp modification solution.
-          Designed for professional aftermarket use.
-        </p>
+        <div class="flex items-center justify-between flex-wrap gap-4 border-t border-line-soft pt-6">
+          <p class="text-[13px] text-muted">
+            Heavy-duty headlamp · aftermarket upgrade
+          </p>
+          <a
+            href="https://wa.me/8618625286812"
+            target="_blank"
+            class="btn btn-accent !px-5 !py-2 !text-[13px]"
+          >
+            Ask Price
+          </a>
+        </div>
       </div>
     </Detail>
 
@@ -215,7 +206,7 @@ const open = (p) => {
 </template>
 
 <style scoped>
-/* 动画 */
+/* 切换动画 */
 .fade-move-enter-active,
 .fade-move-leave-active {
   transition: all 300ms ease;
@@ -231,20 +222,14 @@ const open = (p) => {
   transform: translateY(-6px) scale(0.98);
 }
 
-/* 保证 Grid 重排平滑并优化性能 */
 .fade-move-move {
-  transition: transform 300ms cubic-bezier(0.2, 0.9, 0.2, 1);
+  transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
   will-change: transform;
 }
 
-/* 隐藏横向滚动条（CategoryList 的样式如果需要也可放到组件内） */
 @media (max-width: 767px) {
   ::-webkit-scrollbar {
     display: none;
   }
-}
-.mobile-cat-shadow {
-  box-shadow: 0 1px 0 rgba(15, 23, 42, 0.04),
-    0 6px 12px -6px rgba(15, 23, 42, 0.12);
 }
 </style>

@@ -1,19 +1,10 @@
 <script setup>
-import { onMounted, onBeforeUnmount, ref } from 'vue'
-import { imgUrl } from '@/utils/index'
-import VolvoIcon from '@/assets/svg/vehicles/volvo.svg'
-import ManIcon from '@/assets/svg/vehicles/man.svg'
-import ScaniaIcon from '@/assets/svg/vehicles/scania.svg'
-import BenzIcon from '@/assets/svg/vehicles/benz.svg'
-import IsuzuIcon from '@/assets/svg/vehicles/isuzu.svg'
-import TechCanvas from '@/components/TechCanvas.vue'
-
 import { Swiper, SwiperSlide } from 'swiper/vue'
 import { Autoplay, EffectFade } from 'swiper/modules'
 import 'swiper/css'
 import 'swiper/css/effect-fade'
+import { imgUrl } from '@/utils/index'
 
-// slides 可以替换为你真实的图片路径
 const slides = [
   imgUrl('banner01.png'),
   imgUrl('banner02.png'),
@@ -27,370 +18,302 @@ const autoplay = {
   pauseOnMouseEnter: true
 }
 
-const vehicles = [
-  { name: 'VOLVO', icon: VolvoIcon },
-  { name: 'SCANIA', icon: ScaniaIcon },
-  { name: 'MAN', icon: ManIcon },
-  { name: 'BENZ', icon: BenzIcon },
-  { name: 'ISUZU', icon: IsuzuIcon },
-  { name: 'HINO', type: 'text' },
+const brands = [
+  'VOLVO', 'SCANIA', 'MERCEDES-BENZ', 'MAN', 'ISUZU', 'HINO',
+  'DAF', 'IVECO', 'RENAULT', 'KAMAZ', 'HOWO / SITRAK', 'SHACMAN', 'FAW'
 ]
 
-/* Hero CTA */
-const goProducts = () => {
-  location.hash = '#/category'
-}
-const goContact = () => {
-  location.hash = '#/contact'
-}
+const features = [
+  {
+    title: 'OEM-grade engineering.',
+    desc: 'In-house tooling and assembly built to OEM standards — from lens optics to housing sealing.',
+    link: 'How we build',
+    to: '#/about',
+    dark: false,
+  },
+  {
+    title: 'Precise beam pattern.',
+    desc: 'Projector optics with sharp cut-off and controlled glare, tuned for real road conditions.',
+    link: 'See the difference',
+    to: '#/category',
+    dark: true,
+  },
+  {
+    title: '24V and 12V ready.',
+    desc: 'Designed for heavy-duty European 24V and Japanese 12V electrical architectures.',
+    link: 'View fitments',
+    to: '#/category',
+    dark: false,
+  },
+  {
+    title: 'Plug and play.',
+    desc: 'Model-specific connectors and mounts. No vehicle modification, no wiring rework.',
+    link: 'Find your lamp',
+    to: '#/category',
+    dark: false,
+  },
+]
+
+const spotlight = [
+  {
+    no: '01',
+    title: 'Sharp cut-off line.',
+    desc: 'Projector lenses produce a defined beam edge — maximum road illumination without blinding oncoming traffic.',
+  },
+  {
+    no: '02',
+    title: 'Thermal stability.',
+    desc: 'Die-cast aluminium housings and managed LED drivers keep light output consistent through long-haul nights.',
+  },
+  {
+    no: '03',
+    title: 'Sealed and tested.',
+    desc: 'Every unit is beam-tested and inspected before shipment, so your customers never see a failed lamp.',
+  },
+]
 
 const FEATUREDPRODUCTS = [
-  { id: '01', name: 'VLOVO FH', category: 'benz', type: 'Headlamp', cover: 'CY-VLO-10.png' },
-  { id: '02', name: 'SCANIA G440', category: 'benz', type: 'Headlamp', cover: 'CY-SCA-01.jpg' },
-  { id: '03', name: 'BENZ MP6', category: 'benz', type: 'Headlamp', cover: 'CY-BENZ-05.png' },
-  { id: '04', name: 'ISUZU 700', category: 'benz', type: 'Headlamp', cover: 'home-featrue04_03.png', JAPAN: true },
+  { id: '01', name: 'VOLVO FH', type: 'Headlamp · European', cover: 'CY-VLO-10.png' },
+  { id: '02', name: 'SCANIA G440', type: 'Headlamp · European', cover: 'CY-SCA-01.jpg' },
+  { id: '03', name: 'BENZ MP6', type: 'Headlamp · European', cover: 'CY-BENZ-05.png' },
+  { id: '04', name: 'ISUZU 700', type: 'Headlamp · Japanese', cover: 'home-featrue04_03.png' },
 ]
 </script>
 
-
 <template>
-  <main class="w-full bg-slate-900 text-slate-100">
+  <main class="w-full bg-paper text-ink">
 
-    <!-- ================= HERO WITH CANVAS ================= -->
-    <section class="
-      relative
-      flex items-center
-      overflow-hidden
-      select-none
-      min-h-[72vh]
-      md:min-h-[68vh]
-      lg:min-h-[640px]
-    ">
-
-      <!-- ✅ 成品 Canvas 背景 -->
-      <TechCanvas
-        density="strong"
-        scroll-react
-      />
-
-      <!-- 顶部黑色渐层遮罩（保持文字可读） -->
-      <div class="absolute inset-0 
-      bg-gradient-to-b
-      from-slate-900/40
-      via-slate-900/55
-      to-slate-950/80">
+    <!-- ================= HERO ================= -->
+    <section class="relative overflow-hidden text-center">
+      <!-- 背景光晕 -->
+      <div class="absolute inset-0 pointer-events-none">
+        <div class="absolute left-1/2 top-[38%] -translate-x-1/2 -translate-y-1/2
+                    w-[820px] h-[820px] rounded-full glow-pulse
+                    bg-[radial-gradient(circle,rgba(245,99,0,0.14)_0%,rgba(0,113,227,0.08)_45%,transparent_70%)]" />
       </div>
 
-      <!-- 内容层 -->
-      <div class="relative z-10 max-w-7xl mx-auto px-6 py-20 grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+      <div class="relative max-w-[1024px] mx-auto px-6 pt-24 md:pt-32">
+        <p v-reveal class="label mb-5">
+          SenLang Auto Lighting · Danyang, China
+        </p>
 
-        <!-- 文案 -->
-        <div>
-          <h1 class="text-4xl md:text-5xl font-semibold leading-tight text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)]">
-            Precision LED Headlights<br />
-            for Heavy-Duty Trucks
-          </h1>
+        <h1 v-reveal="{ delay: 80 }" class="display text-[clamp(2.8rem,7vw,5.8rem)]">
+          Precision light.<br />
+          Built for <span class="text-gradient">heavy duty</span>.
+        </h1>
 
-          <p class="mt-6 text-lg text-slate-300 max-w-xl">
-            High-performance projector systems for European & Japanese trucks.
-            Designed for long-distance safety and 24V/12V commercial use.
-          </p>
+        <p v-reveal="{ delay: 160 }" class="mt-7 text-lg md:text-xl text-muted max-w-2xl mx-auto leading-relaxed">
+          LED projector headlamps for European and Japanese trucks.
+          OEM-grade performance, plug &amp; play fitment, 24V / 12V ready.
+        </p>
 
-          <div class="mt-10 flex gap-4 flex-wrap">
-            <a
-              href="#/category"
-              class="px-6 py-3 rounded-full bg-blue-600 text-white text-sm font-medium hover:bg-blue-500 transition"
-            >
-              View Products
-            </a>
-
-            <a
-              href="#/contact"
-              class="px-6 py-3 rounded-full border border-slate-500 text-white text-sm hover:border-white transition"
-            >
-              Contact Us
-            </a>
-          </div>
-        </div>
-
-        <!-- 右侧轮播 -->
-        <div class="relative w-full rounded-3xl overflow-hidden
-           shadow-2xl border border-white/10">
-          <!-- 固定高度，保证 Swiper 计算正常 -->
-          <div class="w-full h-[320px] md:h-[400px]">
-            <Swiper
-              :modules="[Autoplay, EffectFade]"
-              :slides-per-view="1"
-              :loop="true"
-              effect="fade"
-              :fadeEffect="{ crossFade: true }"
-              :autoplay="autoplay"
-              :speed="900"
-              class="w-full h-full"
-            >
-              <SwiperSlide
-                v-for="(s, idx) in slides"
-                :key="idx"
-                class="w-full h-full"
-              >
-                <!-- 注意：img 要撑满 slide，高度 100%，object-cover -->
-                <!-- <LazyImage
-                      :src="imgUrl(s)"
-                      class="w-full h-full
-                  object-contain
-                  object-center
-                  block
-                  "
-                /> -->
-                <img
-                  :src="imgUrl(s)"
-                  class="w-full h-full
-                  object-contain
-                  object-center
-                  block
-                  "
-                />
-              </SwiperSlide>
-            </Swiper>
-          </div>
-
-          <!-- subtle overlay -->
-          <div class="pointer-events-none absolute inset-0
-             bg-gradient-to-tr from-black/10 via-transparent to-black/20" />
+        <div v-reveal="{ delay: 240 }" class="mt-9 flex items-center justify-center gap-6 flex-wrap">
+          <a href="#/category" class="btn btn-accent">View Products</a>
+          <a href="#/contact" class="link-arrow">Contact us</a>
         </div>
       </div>
-    </section>
 
-    <!-- ================= ADVANTAGES ================= -->
-    <section class="py-24 bg-slate-900">
-      <div class="max-w-7xl mx-auto px-6">
-        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
-          <div class="relative rounded-2xl border border-slate-800
-               bg-gradient-to-b bg-gradient-to-b from-slate-800/80 to-slate-900
-border-slate-700/60
-               p-6 text-center
-               hover:border-blue-500/60
-               transition">
-            <div class="text-blue-500 text-3xl font-semibold">OEM</div>
-            <p class="mt-4 text-sm text-slate-400 leading-relaxed">
-              OEM-grade engineering and manufacturing
-            </p>
-          </div>
-
-          <div class="relative rounded-2xl border border-slate-800
-               bg-gradient-to-b bg-gradient-to-b from-slate-800/80 to-slate-900
-border-slate-700/60
-               p-6 text-center
-               hover:border-blue-500/60
-               transition">
-            <div class="text-blue-500 text-3xl font-semibold">Beam</div>
-            <p class="mt-4 text-sm text-slate-400 leading-relaxed">
-              Precise beam pattern & sharp cut-off
-            </p>
-          </div>
-
-          <div class="relative rounded-2xl border border-slate-800
-               bg-gradient-to-b bg-gradient-to-b from-slate-800/80 to-slate-900
-border-slate-700/60
-               p-6 text-center
-               hover:border-blue-500/60
-               transition">
-            <div class="text-blue-500 text-3xl font-semibold">24V / 12V</div>
-            <p class="mt-4 text-sm text-slate-400 leading-relaxed">
-              Designed for heavy-duty 24V / 12V truck systems
-            </p>
-          </div>
-
-          <div class="relative rounded-2xl border border-slate-800
-               bg-gradient-to-b bg-gradient-to-b from-slate-800/80 to-slate-900
-border-slate-700/60
-               p-6 text-center
-               hover:border-blue-500/60
-               transition">
-            <div class="text-blue-500 text-3xl font-semibold">Fit</div>
-            <p class="mt-4 text-sm text-slate-400 leading-relaxed">
-              Plug & play, no vehicle modification required
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= VEHICLE COVERAGE ================= -->
-    <section class="py-24 
-    bg-gradient-to-b 
-    from-slate-900 
-    via-slate-900 
-    to-slate-950">
-      <!-- subtle background glow -->
-      <div class="absolute inset-0 pointer-events-none
-           bg-[radial-gradient(circle_at_50%_0%,rgba(59,130,246,0.08),transparent_60%)]" />
-
-      <div class="relative max-w-7xl mx-auto px-6">
-        <!-- Title -->
-        <h2 class="text-2xl font-semibold text-white text-center mb-14 tracking-wide">
-          Vehicle Coverage
-        </h2>
-
-        <!-- Grid -->
-        <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6
-     gap-x-10 gap-y-14 text-center">
-          <!-- Item -->
-          <div
-            v-for="item in vehicles"
-            :key="item.name"
-            class="group relative flex flex-col items-center"
+      <!-- 大产品图（轮播） -->
+      <div v-reveal="{ delay: 300 }" class="relative max-w-[1100px] mx-auto px-6 mt-14 md:mt-16">
+        <div class="relative w-full h-[320px] md:h-[520px] float-slow">
+          <Swiper
+            :modules="[Autoplay, EffectFade]"
+            :slides-per-view="1"
+            :loop="true"
+            effect="fade"
+            :fadeEffect="{ crossFade: true }"
+            :autoplay="autoplay"
+            :speed="900"
+            class="w-full h-full"
           >
-            <!-- Icon container -->
-            <div class="relative flex items-center justify-center
-                 h-14 w-14 rounded-xl
-                 bg-slate-800/40 border border-slate-700/60
-                 transition-all duration-300
-                 group-hover:border-blue-500/40
-                 group-hover:bg-slate-800/70">
-              <!-- ✅ SVG Icon -->
-              <component
-                v-if="item.type !== 'text'"
-                :is="item.icon"
-                class="h-8 w-8 text-slate-400
-                   transition-colors duration-300
-                   group-hover:text-blue-400"
+            <SwiperSlide v-for="(s, idx) in slides" :key="idx" class="w-full h-full">
+              <img
+                :src="s"
+                alt="SenLang LED projector headlamp programme"
+                class="w-full h-full object-contain object-center block
+                       [filter:drop-shadow(0_40px_60px_rgba(0,0,0,0.18))]"
               />
+            </SwiperSlide>
+          </Swiper>
+        </div>
+      </div>
 
-              <!-- ✅ HINO Text Logo -->
-              <span
-                v-else
-                class="font-black tracking-[0.15em]
-                   text-[12px]
-                   text-slate-400
-                   transition-colors duration-300
-                   group-hover:text-blue-400"
-              >
-                HINO
-              </span>
+      <!-- 规格条 -->
+      <div class="relative max-w-[1024px] mx-auto px-6 mt-16 pb-16">
+        <div v-reveal class="grid grid-cols-1 sm:grid-cols-3 gap-8 border-t border-line pt-10">
+          <div>
+            <p class="text-sm font-semibold">EU &amp; JP platforms</p>
+            <p class="text-sm text-muted mt-1">Volvo, Scania, MAN, Benz, Isuzu, Hino and more.</p>
+          </div>
+          <div>
+            <p class="text-sm font-semibold">24V / 12V systems</p>
+            <p class="text-sm text-muted mt-1">Built for heavy-duty electrical architectures.</p>
+          </div>
+          <div>
+            <p class="text-sm font-semibold">OEM / ODM</p>
+            <p class="text-sm text-muted mt-1">Custom development and private label welcome.</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-              <!-- Cut-off light line -->
-              <span class="absolute -bottom-1 left-1/2 -translate-x-1/2
-                   w-6 h-[2px]
-                   bg-blue-500/70 opacity-0
-                   blur-[1px]
-                   transition-all duration-300
-                   group-hover:opacity-100
-                   group-hover:w-8" />
+    <!-- ================= FEATURE GRID ================= -->
+    <section class="bg-paper-soft">
+      <div class="max-w-[1024px] mx-auto px-6 py-20 md:py-28">
+        <div v-reveal class="text-center mb-14">
+          <h2 class="display text-[clamp(2rem,4.4vw,3.4rem)]">
+            Why upgrade with SenLang.
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div
+            v-for="(f, i) in features"
+            :key="f.title"
+            v-reveal="{ delay: i * 60 }"
+            class="rounded-[28px] p-10 md:p-12 min-h-[300px] flex flex-col
+                   transition-transform duration-500 hover:scale-[1.015]"
+            :class="f.dark
+              ? 'bg-night text-white relative overflow-hidden'
+              : 'bg-white'"
+          >
+            <!-- 暗卡的琥珀光 -->
+            <div
+              v-if="f.dark"
+              class="absolute inset-0 pointer-events-none
+                     bg-[radial-gradient(ellipse_at_80%_110%,rgba(245,99,0,0.35),transparent_60%)]"
+            />
+
+            <div class="relative flex-1">
+              <h3 class="display text-[clamp(1.6rem,2.6vw,2.2rem)]">{{ f.title }}</h3>
+              <p class="mt-4 text-[15px] leading-relaxed max-w-md"
+                 :class="f.dark ? 'text-white/60' : 'text-muted'">
+                {{ f.desc }}
+              </p>
             </div>
 
-            <!-- Name -->
-            <span class="mt-4 text-sm font-medium tracking-wide
-                 text-slate-400
-                 transition-colors duration-300
-                 group-hover:text-slate-200">
-              {{ item.name }}
-            </span>
+            <a :href="f.to" class="relative link-arrow mt-8 self-start">{{ f.link }}</a>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SPOTLIGHT（黑底 sticky） ================= -->
+    <section class="bg-night text-white overflow-hidden">
+      <div class="max-w-[1024px] mx-auto px-6 py-24 md:py-32">
+        <div class="grid md:grid-cols-2 gap-14 md:gap-20">
+
+          <!-- 左：sticky 产品图 -->
+          <div class="relative">
+            <div class="md:sticky md:top-28">
+              <div class="relative">
+                <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2
+                            w-[420px] h-[420px] rounded-full glow-pulse pointer-events-none
+                            bg-[radial-gradient(circle,rgba(245,99,0,0.4)_0%,transparent_65%)]" />
+                <img
+                  :src="imgUrl('CY-VLO-10.png')"
+                  alt="SenLang LED projector headlamp"
+                  class="relative w-full max-w-[420px] mx-auto object-contain
+                         [filter:drop-shadow(0_30px_50px_rgba(0,0,0,0.6))]"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- 右：滚动文案 -->
+          <div class="flex flex-col justify-center">
+            <p v-reveal class="label !text-white/40 mb-4">The headlamp, in detail</p>
+
+            <div
+              v-for="(s, i) in spotlight"
+              :key="s.no"
+              v-reveal="{ delay: i * 80 }"
+              class="py-12 md:py-16 border-b border-white/10 last:border-0"
+            >
+              <span class="text-ember font-semibold text-sm">{{ s.no }}</span>
+              <h3 class="display text-3xl md:text-4xl mt-3">{{ s.title }}</h3>
+              <p class="mt-4 text-white/60 leading-relaxed text-[15px] max-w-md">
+                {{ s.desc }}
+              </p>
+            </div>
+          </div>
+
         </div>
       </div>
     </section>
 
     <!-- ================= FEATURED PRODUCTS ================= -->
-    <section class="py-24 bg-slate-900">
-      <div class="max-w-7xl mx-auto px-6">
-        <div class="flex items-end justify-between mb-12 flex-wrap gap-4">
-          <h2 class="text-2xl font-semibold text-white">
-            Featured Products
-          </h2>
-          <a
-            href="#/category"
-            class="text-sm text-blue-400 hover:underline"
-          >
-            View all →
-          </a>
+    <section class="bg-paper-soft">
+      <div class="max-w-[1024px] mx-auto px-6 py-20 md:py-28">
+
+        <div v-reveal class="flex items-end justify-between mb-12 flex-wrap gap-4">
+          <h2 class="display text-[clamp(2rem,4.4vw,3.4rem)]">Featured headlamps.</h2>
+          <a href="#/category" class="link-arrow">View all products</a>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
-          <div
-            v-for="i in FEATUREDPRODUCTS"
-            :key="i"
-            class="group bg-slate-800/80
-           border border-slate-700/60
-           hover:border-blue-500/60
-           rounded-2xl overflow-hidden
-           hover:-translate-y-1 transition"
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <a
+            v-for="(i, idx) in FEATUREDPRODUCTS"
+            :key="i.id"
+            v-reveal="{ delay: idx * 60 }"
+            href="#/category"
+            class="group bg-white rounded-[24px] p-6 block
+                   shadow-[0_2px_12px_rgba(0,0,0,0.04)]
+                   transition-all duration-500
+                   hover:shadow-[0_20px_40px_rgba(0,0,0,0.10)]
+                   hover:scale-[1.03] hover:-translate-y-1"
           >
-            <!-- 图片区 -->
-            <div class="aspect-[4/3] bg-black flex items-center justify-center">
+            <div class="aspect-[4/3] flex items-center justify-center overflow-hidden">
               <img
                 :src="imgUrl(i.cover)"
-                alt="LED Projector Headlamp"
-                class="max-w-full max-h-full
-               object-contain
-               transition-transform duration-300
-               group-hover:scale-[1.03]"
+                :alt="i.name + ' LED projector headlamp'"
+                class="max-w-full max-h-full object-contain
+                       transition-transform duration-500 group-hover:scale-[1.06]"
               />
             </div>
 
-            <!-- 文案 -->
-            <div class="p-4">
-              <h3 class="text-sm font-medium text-white">
-                {{i.name}}
-              </h3>
-              <p class="text-xs text-slate-400 mt-1">
-                {{i.JAPAN ? 'For Japanese Trucks' : 'For European Trucks'}}
-              </p>
+            <div class="mt-5">
+              <h3 class="font-semibold text-[15px] tracking-tight">{{ i.name }}</h3>
+              <p class="text-[13px] text-muted mt-1">{{ i.type }}</p>
             </div>
-          </div>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= BRAND STRIP ================= -->
+    <section class="bg-paper">
+      <div class="max-w-[1024px] mx-auto px-6 py-16 text-center">
+        <p v-reveal class="label mb-8">Fitment for the trucks that keep the world moving</p>
+        <div v-reveal="{ delay: 100 }" class="flex flex-wrap justify-center gap-x-8 gap-y-4">
+          <span
+            v-for="b in brands"
+            :key="b"
+            class="text-[13px] font-semibold tracking-wide text-muted/80"
+          >
+            {{ b }}
+          </span>
         </div>
       </div>
     </section>
 
     <!-- ================= CTA ================= -->
-    <section class="py-20 bg-blue-600">
-      <div class="max-w-7xl mx-auto px-6 text-center">
-        <h2 class="text-2xl font-semibold text-white">
-          Looking for Reliable Truck Headlamp Solutions?
+    <section class="bg-paper-soft">
+      <div class="max-w-[1024px] mx-auto px-6 py-24 md:py-32 text-center">
+        <h2 v-reveal class="display text-[clamp(2.2rem,5vw,4.2rem)]">
+          Let's build your<br />next order.
         </h2>
-        <p class="text-blue-100 mt-3 text-sm">
-          Contact us for product details, pricing, and cooperation.
+        <p v-reveal="{ delay: 80 }" class="mt-6 text-lg text-muted max-w-xl mx-auto">
+          Pricing, catalogues, fitment lists and OEM/ODM cooperation —
+          a real person replies within one business day.
         </p>
-
-        <div class="mt-8 flex justify-center gap-4 flex-wrap">
-          <a
-            href="#/contact"
-            class="px-6 py-3 rounded-full bg-white text-blue-600 text-sm font-medium hover:bg-blue-50 transition"
-          >
-            Contact Us
-          </a>
-          <a
-            href="https://wa.me/8618625286812"
-            target="_blank"
-            class="px-6 py-3 rounded-full border border-white text-white text-sm hover:bg-white/10 transition"
-          >
-            WhatsApp
-          </a>
+        <div v-reveal="{ delay: 160 }" class="mt-10 flex justify-center gap-5 flex-wrap">
+          <a href="#/contact" class="btn btn-accent">Contact Us</a>
+          <a href="https://wa.me/8618625286812" target="_blank" class="btn btn-ink">WhatsApp</a>
         </div>
       </div>
     </section>
 
   </main>
 </template>
-
-<style scoped>
-.fade-enter-active,
-.fade-leave-active {
-  transition: opacity 600ms ease;
-}
-.fade-enter-from,
-.fade-leave-to {
-  opacity: 0;
-}
-/* Canvas 区域不要 pointer hit */
-canvas {
-  pointer-events: none;
-}
-
-/* Text Shadow on mobile */
-@media (max-width: 768px) {
-  h1 {
-    text-shadow: 0 0 12px rgba(0, 0, 0, 0.7);
-  }
-}
-</style>

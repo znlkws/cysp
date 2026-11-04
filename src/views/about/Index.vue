@@ -1,86 +1,76 @@
 <script setup>
-import AboutBackgroundCanvas from './AboutBackgroundCanvas.vue'
+const sections = [
+  {
+    label: 'What we do',
+    text: `We develop and manufacture heavy-duty truck headlamp upgrade solutions, focusing on LED and projector-based systems with OEM-grade beam patterns. Our products are designed to integrate seamlessly with 24V and 12V electrical systems and support model-specific plug & play installation.`,
+  },
+  {
+    label: 'Quality & engineering',
+    text: `Product development is driven by real operating conditions, with emphasis on structural reliability, thermal stability, and consistent light output. Each unit is inspected before shipment to ensure stable performance for long-term use.`,
+  },
+  {
+    label: 'Location & logistics',
+    text: `Located in Jiepai Town, Danyang City — one of China's leading manufacturing bases for automotive body and lighting components — our facility benefits from a mature industrial environment and efficient logistics network. Convenient access to major transportation hubs supports reliable production scheduling and global delivery.`,
+  },
+  {
+    label: 'Our philosophy',
+    text: `We believe truck lighting upgrades should be functional, dependable, and engineered for real-world application. Our focus is long-term value, consistent quality, and stable cooperation with professional customers.`,
+  },
+]
 </script>
 
 <template>
-  <main class="bg-[#0B1220] text-slate-300">
+  <main class="bg-paper text-ink">
 
-    <!-- HERO -->
+    <!-- HERO 居中 -->
     <section class="relative overflow-hidden">
-      <!-- Canvas background -->
-      <AboutBackgroundCanvas />
+      <div class="absolute inset-0 pointer-events-none">
+        <div class="absolute left-1/2 top-0 -translate-x-1/2
+                    w-[700px] h-[500px] rounded-full glow-pulse
+                    bg-[radial-gradient(circle,rgba(0,113,227,0.08)_0%,transparent_65%)]" />
+      </div>
 
-      <!-- 原有光晕 -->
-      <div class="absolute inset-0 pointer-events-none
-           bg-[radial-gradient(circle_at_50%_-30%,rgba(56,189,248,0.10),transparent_65%)]" />
-
-      <div class="relative max-w-5xl mx-auto px-6 py-32 text-center">
-        <h1 class="text-3xl md:text-4xl font-semibold text-slate-100 tracking-wide">
-          About Us
+      <div class="relative max-w-[1024px] mx-auto px-6 pt-24 lg:pt-32 pb-20 text-center">
+        <p v-reveal class="label mb-5">About SenLang</p>
+        <h1 v-reveal="{ delay: 80 }" class="display text-[clamp(2.6rem,6vw,5rem)] max-w-3xl mx-auto">
+          A lighting factory.<br />
+          <span class="text-gradient">Not a trading company.</span>
         </h1>
-        <p class="mt-8 text-base md:text-lg text-slate-400/90 leading-relaxed">
+        <p v-reveal="{ delay: 160 }" class="mt-8 text-lg md:text-xl text-muted max-w-2xl mx-auto leading-relaxed">
           We specialize in heavy-duty truck headlamp modification and lighting
-          solutions for European and Japanese trucks.
+          solutions for European and Japanese trucks — designed, tooled and
+          assembled under one roof in Danyang, Jiangsu.
         </p>
       </div>
     </section>
 
     <!-- CONTENT -->
-    <section class="py-24">
-      <div class="max-w-6xl mx-auto px-6 space-y-24">
-
-        <!-- What We Do -->
-        <div class="grid md:grid-cols-2 gap-12 items-start">
-          <h2 class="text-lg font-medium tracking-wide text-slate-100">
-            What We Do
-          </h2>
-          <p class="text-slate-400/90 leading-relaxed">
-            We develop and manufacture heavy-duty truck headlamp upgrade solutions,
-            focusing on LED and projector-based systems with OEM-grade beam patterns.
-            Our products are designed to integrate seamlessly with 24V and 12V
-            electrical systems and support model-specific plug & play installation.
-          </p>
+    <section class="bg-paper-soft">
+      <div class="max-w-[1024px] mx-auto px-6 py-20 lg:py-28">
+        <div class="grid gap-5">
+          <div
+            v-for="(s, i) in sections"
+            :key="s.label"
+            v-reveal="{ delay: i * 60 }"
+            class="bg-white rounded-[28px] p-10 md:p-14
+                   transition-transform duration-500 hover:scale-[1.01]"
+          >
+            <p class="label !text-accent mb-4">{{ s.label }}</p>
+            <p class="text-lg md:text-xl leading-relaxed text-ink-soft max-w-3xl">
+              {{ s.text }}
+            </p>
+          </div>
         </div>
 
-        <!-- Quality -->
-        <div class="grid md:grid-cols-2 gap-12 items-start">
-          <h2 class="text-lg font-medium tracking-wide text-slate-100">
-            Quality & Engineering
+        <!-- 底部 CTA -->
+        <div v-reveal class="text-center mt-16">
+          <h2 class="display text-[clamp(1.8rem,3.6vw,2.8rem)]">
+            Want to see the factory line?
           </h2>
-          <p class="text-slate-400/90 leading-relaxed">
-            Product development is driven by real operating conditions, with
-            emphasis on structural reliability, thermal stability, and consistent
-            light output. Each unit is inspected before shipment to ensure stable
-            performance for long-term use.
-          </p>
+          <div class="mt-8">
+            <a href="#/contact" class="btn btn-accent">Get in Touch</a>
+          </div>
         </div>
-
-        <!-- Location -->
-        <div class="grid md:grid-cols-2 gap-12 items-start">
-          <h2 class="text-lg font-medium tracking-wide text-slate-100">
-            Location & Logistics
-          </h2>
-          <p class="text-slate-400/90 leading-relaxed">
-            Located in Jiepai Town, Danyang City — one of China’s leading manufacturing
-            bases for automotive body and lighting components — our facility benefits
-            from a mature industrial environment and efficient logistics network.
-            Convenient access to major transportation hubs supports reliable
-            production scheduling and global delivery.
-          </p>
-        </div>
-
-        <!-- Philosophy -->
-        <div class="grid md:grid-cols-2 gap-12 items-start">
-          <h2 class="text-lg font-medium tracking-wide text-slate-100">
-            Our Philosophy
-          </h2>
-          <p class="text-slate-400/90 leading-relaxed">
-            We believe truck lighting upgrades should be functional, dependable,
-            and engineered for real-world application. Our focus is long-term value,
-            consistent quality, and stable cooperation with professional customers.
-          </p>
-        </div>
-
       </div>
     </section>
 

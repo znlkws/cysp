@@ -7,119 +7,124 @@ import LocationIcon from '@/assets/svg/location.svg'
 </script>
 
 <template>
-  <section class="bg-[#0E1626] text-slate-300 py-20">
-    <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-14">
+  <main class="bg-paper text-ink">
 
-      <!-- 左侧 -->
-      <div>
-        <h2 class="text-xl font-medium tracking-wide text-slate-100 mb-8">
-          Contact Us
-        </h2>
+    <div class="max-w-[1024px] mx-auto px-6 py-20 lg:py-28">
+      <!-- 页头 居中 -->
+      <div v-reveal class="text-center mb-16 lg:mb-24">
+        <p class="label mb-4">Contact</p>
+        <h1 class="display text-[clamp(2.4rem,5.5vw,4.4rem)]">
+          Talk to a person,<br />not a form.
+        </h1>
+        <p class="text-muted mt-6 text-lg max-w-xl mx-auto">
+          Product details, pricing and cooperation —
+          we reply within one business day.
+        </p>
+      </div>
 
-        <div class="space-y-6 text-sm leading-relaxed text-slate-400">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
 
-          <p class="font-medium text-slate-200">
-            Danyang SenLang Auto Lighting Co., Ltd.
+        <!-- 左侧信息卡 -->
+        <div v-reveal class="lg:col-span-7">
+          <div class="bg-paper-soft rounded-[28px] p-8 md:p-12">
+            <p class="font-semibold text-ink mb-8 text-lg tracking-tight">
+              Danyang SenLang Auto Lighting Co., Ltd.
+            </p>
+
+            <div class="space-y-7">
+              <!-- Address -->
+              <div class="flex items-start gap-4">
+                <span class="w-9 h-9 rounded-full bg-white flex items-center justify-center shrink-0 shadow-sm">
+                  <LocationIcon class="w-4 h-4 text-accent" />
+                </span>
+                <div>
+                  <p class="text-[13px] font-semibold text-ink">Address</p>
+                  <p class="text-[14px] text-muted leading-relaxed mt-1">
+                    No. 10 Fengshou Road, Jiepai Town,<br />
+                    Danyang City, Jiangsu Province, China
+                  </p>
+                </div>
+              </div>
+
+              <!-- Tel -->
+              <div class="flex items-start gap-4">
+                <span class="w-9 h-9 rounded-full bg-white flex items-center justify-center shrink-0 shadow-sm">
+                  <PhoneIcon class="w-4 h-4 text-accent" />
+                </span>
+                <div>
+                  <p class="text-[13px] font-semibold text-ink">Tel</p>
+                  <a href="tel:+8615306107111" class="text-[15px] text-accent hover:underline mt-1 inline-block">
+                    +86-153-0610-7111
+                  </a>
+                </div>
+              </div>
+
+              <!-- Email -->
+              <div class="flex items-start gap-4">
+                <span class="w-9 h-9 rounded-full bg-white flex items-center justify-center shrink-0 shadow-sm">
+                  <MailIcon class="w-4 h-4 text-accent" />
+                </span>
+                <div>
+                  <p class="text-[13px] font-semibold text-ink">Email</p>
+                  <a href="mailto:lili@dysenlang.com" class="text-[15px] text-accent hover:underline mt-1 inline-block">
+                    lili@dysenlang.com
+                  </a>
+                </div>
+              </div>
+
+              <!-- Social -->
+              <div class="flex items-start gap-4 pt-2">
+                <span class="w-9 h-9 rounded-full bg-white flex items-center justify-center shrink-0 shadow-sm">
+                  <WhatsappIcon class="w-4 h-4 text-accent" />
+                </span>
+                <div class="flex gap-3 flex-wrap">
+                  <a
+                    href="https://www.facebook.com/profile.php?id=61576500899489"
+                    target="_blank"
+                    class="btn btn-line !px-5 !py-2 !text-[13px] bg-white"
+                  >
+                    <FacebookIcon class="w-4 h-4" />
+                    Facebook
+                  </a>
+                  <a
+                    href="https://wa.me/8618625286812"
+                    target="_blank"
+                    class="btn btn-accent !px-5 !py-2 !text-[13px]"
+                  >
+                    <WhatsappIcon class="w-4 h-4" />
+                    WhatsApp
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右侧二维码 -->
+        <div v-reveal="{ delay: 120 }" class="lg:col-span-5">
+          <div class="grid grid-cols-2 gap-5">
+            <div>
+              <div class="bg-paper-soft rounded-[24px] p-6 flex items-center justify-center aspect-square">
+                <img src="@/assets/img/wechat.png" class="object-contain w-full" alt="WeChat QR code" />
+              </div>
+              <p class="text-[13px] text-muted mt-3 text-center">WeChat</p>
+            </div>
+
+            <div>
+              <div class="bg-paper-soft rounded-[24px] p-6 flex items-center justify-center aspect-square">
+                <img src="@/assets/img/whatsapp.png" class="object-contain w-full" alt="WhatsApp QR code" />
+              </div>
+              <p class="text-[13px] text-muted mt-3 text-center">WhatsApp</p>
+            </div>
+          </div>
+
+          <p class="text-[13px] text-muted leading-relaxed mt-8 max-w-sm">
+            Scan to add us directly — quotes, catalogues and fitment lists
+            are all available on request.
           </p>
-
-          <div class="flex items-start gap-3">
-            <LocationIcon class="w-5 h-5 mt-0.5 icon-muted" />
-            <p>
-              <span class="font-medium text-slate-300">Address:</span><br />
-              No. 10 Fengshou Road,<br />
-              Jiepai Town, Danyang City,<br />
-              Jiangsu Province, China
-            </p>
-          </div>
-
-          <div class="flex items-center gap-3">
-            <PhoneIcon class="w-5 h-5 icon-muted" />
-            <p>
-              <span class="font-medium text-slate-300">Tel:</span>
-              <a
-                href="tel:+8615306107111"
-                class="text-sky-400 hover:underline ml-1"
-              >
-                +86-15306107111
-              </a>
-            </p>
-          </div>
-
-          <div class="flex items-center gap-3">
-            <MailIcon class="w-5 h-5 icon-muted" />
-            <p>
-              <span class="font-medium text-slate-300">Email:</span>
-              <a
-                href="mailto:lili@dysenlang.com"
-                class="text-sky-400 hover:underline ml-1"
-              >
-                lili@dysenlang.com
-              </a>
-            </p>
-          </div>
-
-          <div class="flex items-center gap-4 pt-6">
-            <a
-              href="https://www.facebook.com/profile.php?id=61576500899489"
-              target="_blank"
-              class="flex items-center gap-2 px-5 py-2 rounded-lg
-                   border border-blue-500/40 text-blue-400 text-xs
-                   hover:bg-blue-500/10 transition"
-            >
-              <FacebookIcon class="w-4 h-4" />
-              Facebook
-            </a>
-
-            <a
-              href="https://wa.me/8618625286812"
-              target="_blank"
-              class="flex items-center gap-2 px-5 py-2 rounded-lg
-                   border border-emerald-400/40 text-emerald-400 text-xs
-                   hover:bg-emerald-400/10 transition"
-            >
-              <WhatsappIcon class="w-4 h-4" />
-              WhatsApp
-            </a>
-          </div>
-
         </div>
+
       </div>
-
-      <!-- 右侧二维码 -->
-      <div class="grid grid-cols-2 gap-10 place-items-center">
-        <div class="text-center">
-          <div class="bg-slate-100/95 rounded-2xl
-                    shadow-[0_12px_40px_-20px_rgba(15,23,42,0.6)]
-                    w-[160px] h-[160px] flex items-center justify-center p-4">
-            <img
-              src="@/assets/img/wechat.png"
-              class="object-contain"
-            />
-          </div>
-          <p class="text-xs mt-3 text-slate-400">WeChat</p>
-        </div>
-
-        <div class="text-center">
-          <div class="bg-slate-100/95 rounded-2xl
-                    shadow-[0_12px_40px_-20px_rgba(15,23,42,0.6)]
-                    w-[160px] h-[160px] flex items-center justify-center p-4">
-            <img
-              src="@/assets/img/whatsapp.png"
-              class="object-contain"
-            />
-          </div>
-          <p class="text-xs mt-3 text-slate-400">WhatsApp</p>
-        </div>
-      </div>
-
     </div>
-  </section>
-
+  </main>
 </template>
-
-<style scoped>
-.icon-muted {
-  filter: brightness(0) invert(0.7);
-  opacity: 0.75;
-}
-</style>

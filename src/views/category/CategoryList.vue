@@ -13,7 +13,7 @@ defineEmits(['update:modelValue'])
   <div
     :class="[
       horizontal
-        ? 'flex gap-2 overflow-x-auto px-3 py-2'
+        ? 'flex gap-2 overflow-x-auto px-0 py-3'
         : 'space-y-1',
     ]"
   >
@@ -22,10 +22,10 @@ defineEmits(['update:modelValue'])
       :key="c.id"
       @click="$emit('update:modelValue', c.id)"
       :class="[
-        'px-4 py-2 text-sm rounded-lg transition whitespace-nowrap',
+        'px-4 py-1.5 rounded-full text-[13px] font-medium whitespace-nowrap transition-colors duration-200',
         modelValue === c.id
-          ? 'bg-blue-500 text-white'
-          : 'bg-gray-100 hover:bg-gray-200',
+          ? 'bg-accent text-white'
+          : 'text-ink/70 hover:bg-paper-soft hover:text-ink',
       ]"
     >
       {{ c.name }}

@@ -49,22 +49,22 @@ onBeforeUnmount(() => {
     <transition name="modal-fade">
       <div
         v-if="modelValue"
-        class="fixed inset-0 z-[9999] flex items-center justify-center"
+        class="fixed inset-0 z-[9999] flex items-center justify-center p-4"
       >
-        <!-- 遮罩（简单） -->
+        <!-- 遮罩 -->
         <div
-          class="absolute inset-0 bg-black/40"
+          class="absolute inset-0 bg-ink/40 backdrop-blur-md"
           @click="close"
         />
 
         <!-- Modal -->
         <div
           class="relative z-10
-                 w-[92vw] max-w-5xl
+                 w-[92vw] max-w-4xl
                  max-h-[90vh]
-                 bg-white text-slate-800
-                 rounded-2xl
-                 shadow-xl
+                 bg-white text-ink
+                 rounded-[24px]
+                 shadow-[0_30px_80px_rgba(0,0,0,0.25)]
                  overflow-hidden
                  flex flex-col"
         >
@@ -72,17 +72,18 @@ onBeforeUnmount(() => {
           <div
             class="flex items-center justify-between
                    px-6 py-4
-                   border-b border-slate-200"
+                   border-b border-line-soft"
           >
             <slot name="title">
-              <h3 class="text-sm font-semibold tracking-wide text-slate-900">
+              <h3 class="text-[15px] font-semibold tracking-tight">
                 Product Preview
               </h3>
             </slot>
 
             <button
               @click="close"
-              class="text-slate-400 hover:text-slate-900 transition"
+              class="text-muted hover:text-accent transition-colors text-lg leading-none"
+              aria-label="Close"
             >
               ✕
             </button>
