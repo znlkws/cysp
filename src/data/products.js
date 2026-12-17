@@ -25,6 +25,8 @@ export const products = [
   { id: '124', name: 'CY-HW-23', category: 'howo', type: 'Headlamp', cover: 'CY-HW-17.png', images: ['CY-HW-16d.png'], },
   { id: '127', name: 'CY-HW-24', category: 'howo', type: 'Headlamp', cover: 'CY-HW-18.png', images: ['CY-HW-18d.png'], },
   { id: '128', name: 'CY-HW-25', category: 'howo', type: 'Headlamp', cover: 'CY-HW-19.png', images: ['CY-HW-19d.png'], },
+  { id: '131', name: 'CY-HW-26', category: 'howo', type: 'Headlamp', cover: 'CY-HW-20.png', images: [], },
+  { id: '132', name: 'CY-HW-27', category: 'howo', type: 'Headlamp', cover: 'CY-HW-21.png', images: [], },
   /* man */
   { id: '011', name: 'CY-MAN-01', category: 'man', type: 'Headlamp', cover: 'CY-MAN-01.JPG', images: [], },
   { id: '012', name: 'CY-MAN-02', category: 'man', type: 'Headlamp', cover: 'CY-MAN-02.png', images: ['CY-MAN-02d.png'], },
@@ -38,6 +40,7 @@ export const products = [
   { id: '029', name: 'CY-MAN-10', category: 'man', type: 'Fog lamp', cover: 'CY-MAN-10.png', images: [] },
   { id: '030', name: 'CY-MAN-11', category: 'man', type: 'Headlamp', cover: 'CY-MAN-11.png', images: ['CY-MAN-11d.png'] },
   { id: '031', name: 'CY-MAN-12', category: 'man', type: 'Fog lamp', cover: 'CY-MAN-12.png', images: ['CY-MAN-12d.png'] },
+  { id: '136', name: 'CY-MAN-13', category: 'man', type: 'Fog lamp', cover: 'CY-MAN-13.png', images: ['CY-MAN-13d.png'] },
   /* Daf */
   { id: '021', name: 'CY-DAF-01', category: 'daf', type: 'Headlamp', cover: 'CY-DAF-01.png', images: ['CY-DAF-01d.png'], },
   { id: '032', name: 'CY-DAF-02', category: 'daf', type: 'Fog lamp', cover: 'CY-DAF-02.png', images: ['CY-DAF-01d.png'], },
@@ -119,6 +122,8 @@ export const products = [
   { id: '121', name: 'CY-SQ-10', category: 'sq', type: 'Headlamp', cover: 'CY-SQ-10.png', images: [] },
   { id: '129', name: 'CY-SQ-11', category: 'sq', type: 'Headlamp', cover: 'CY-SQ-11.png', images: ['CY-SQ-11d.png'] },
   { id: '130', name: 'CY-SQ-12', category: 'sq', type: 'Headlamp', cover: 'CY-SQ-12.png', images: ['CY-SQ-11d.png'] },
+  { id: '133', name: 'CY-SQ-13', category: 'sq', type: 'Headlamp', cover: 'CY-SQ-13.png', images: [] },
+  { id: '134', name: 'CY-SQ-14', category: 'sq', type: 'Headlamp', cover: 'CY-SQ-14.png', images: [] },
   /* faw */
   { id: '095', name: 'CY-JF-01', category: 'faw', type: 'Headlamp', cover: 'CY-JF-01.png', images: ['CY-JF-01d.png'] },
   { id: '096', name: 'CY-JF-02', category: 'faw', type: 'Headlamp', cover: 'CY-JF-02.png', images: ['CY-JF-01d.png'] },
@@ -138,10 +143,11 @@ export const products = [
   { id: '110', name: 'CY-OM-04', category: 'auman', type: 'Headlamp', cover: 'CY-OM-04.png', images: ['CY-OM-04d.png'] },
   { id: '114', name: 'CY-OM-05', category: 'auman', type: 'Headlamp', cover: 'CY-OM-05.png', images: ['CY-OM-05d.png'] },
   { id: '122', name: 'CY-OM-06', category: 'auman', type: 'Headlamp', cover: 'CY-OM-06.png', images: ['CY-OM-06d.png'] },
+  { id: '135', name: 'CY-OM-07', category: 'auman', type: 'Headlamp', cover: 'CY-OM-07.png', images: ['CY-OM-07d.png'] },
   /* hy */
   { id: '105', name: 'CY-HY-01', category: 'hy', type: 'Headlamp', cover: 'CY-HY-01.png', images: ['CY-HY-01d.png'] },
   /* df */
   { id: '107', name: 'CY-DF-01', category: 'df', type: 'Headlamp', cover: 'CY-DF-02.png', images: ['CY-DF-02d.png'] },
   { id: '108', name: 'CY-DF-02', category: 'df', type: 'Headlamp', cover: 'CY-DF-02.jpg', images: ['CY-DF-02d.png'] },
-  // 131
+  // 137
 ]
